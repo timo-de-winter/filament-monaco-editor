@@ -27,6 +27,10 @@ class EditorCode extends Model
                 Cache::forever($editorCode->cacheKey('cached-css'), $editorCode->compileToCss());
             }
         });
+
+        static::deleted(function (self $editorCode) {
+            FilamentMonacoEditor::forgetBladeTemplate($editorCode->getBladeTemplateKey());
+        });
     }
 
     public function cacheKey(string $key): string
@@ -48,6 +52,26 @@ class EditorCode extends Model
 
             return $css;
         });
+    }
+
+    /**
+     * Render the code of this editor code as Blade. Every record keeps a
+     * single stored template, which is replaced when its code changes.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function renderBlade(array $data = []): string
+    {
+        return FilamentMonacoEditor::renderBlade(
+            $this->getAttribute('code'),
+            $data,
+            $this->exists ? $this->getBladeTemplateKey() : null,
+        );
+    }
+
+    public function getBladeTemplateKey(): string
+    {
+        return 'editor-code.'.$this->getKey();
     }
 
     public function compileToCss(): ?string

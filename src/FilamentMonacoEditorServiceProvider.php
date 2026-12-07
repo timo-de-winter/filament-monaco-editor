@@ -9,6 +9,7 @@ use Filament\Support\Facades\FilamentAsset;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use TimoDeWinter\FilamentMonacoEditor\Assets\Ttf;
+use TimoDeWinter\FilamentMonacoEditor\Console\Commands\PruneBladeTemplatesCommand;
 
 class FilamentMonacoEditorServiceProvider extends PackageServiceProvider
 {
@@ -19,6 +20,7 @@ class FilamentMonacoEditorServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasViews()
             ->hasTranslations()
+            ->hasCommand(PruneBladeTemplatesCommand::class)
             ->hasMigration('create_filament_monaco_editor_tables');
     }
 
